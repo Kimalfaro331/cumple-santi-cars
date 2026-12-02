@@ -1,454 +1,512 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
- <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071225">
-  <title>Una aventura está por comenzar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071225">
+    <title>¡Santi cumple 3 años!</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Racing+Sans+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: #071225;
-      color: white;
-    }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #071225;
+            color: white;
+            overflow: hidden;
+        }
 
-    .entrada {
-      min-height: 100svh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px 20px;
-      position: relative;
-      overflow: hidden;
+        /* PANTALLA DE INICIO */
 
-      background:
-        linear-gradient(
-          rgba(3, 7, 18, 0.48),
-          rgba(3, 7, 18, 0.62)
-        ),
-       url("https://i.ibb.co/Y758KnJR/Whats-App-Image-2026-12-02-at-10-21-18.jpg") center center / cover no-repeat;
-    }
+        .entrada {
+            min-height: 100svh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    rgba(3, 7, 18, 0.48),
+                    rgba(3, 7, 18, 0.62)
+                ),
+                url("https://i.ibb.co/Y758KnJR/Whats-App-Image-2026-12-02-at-10-21-18.jpg")
+                center center / cover no-repeat;
+        }
 
-    .contenido {
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
+        .contenido {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
 
-    .titulo {
-      font-family: 'Russo One', sans-serif;
-      font-size: clamp(39px, 10vw, 58px);
-      line-height: 1.08;
-      text-shadow: 0 4px 15px #000;
-      margin-bottom: 16px;
-    }
+        .titulo {
+            font-family: 'Russo One', sans-serif;
+            font-size: clamp(39px, 10vw, 58px);
+            line-height: 1.08;
+            text-shadow: 0 4px 15px #000;
+            margin-bottom: 16px;
+        }
 
-    .titulo span {
-      color: #ffd23f;
-    }
+        .titulo span {
+            color: #ffd23f;
+        }
 
-    .subtitulo {
-      font-size: 17px;
-      font-weight: 900;
-      text-shadow: 0 2px 10px #000;
-      margin-bottom: 28px;
-    }
+        .subtitulo {
+            font-size: 17px;
+            font-weight: 900;
+            text-shadow: 0 2px 10px #000;
+            margin-bottom: 28px;
+        }
 
-    .semaforo {
-      width: 82px;
-      padding: 10px;
-      margin: 0 auto 28px;
-      border: 4px solid #555;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #333, #080808);
-      box-shadow: 0 10px 30px #000;
-    }
+        .semaforo {
+            width: 82px;
+            padding: 10px;
+            margin: 0 auto 28px;
+            border: 4px solid #555;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #333, #080808);
+            box-shadow: 0 10px 30px #000;
+        }
 
-    .luz {
-      width: 43px;
-      height: 43px;
-      margin: 7px auto;
-      border-radius: 50%;
-      background: #22272c;
-      border: 3px solid #111;
-      box-shadow: inset 0 0 8px #000;
-      transition: .3s ease;
-    }
+        .luz {
+            width: 43px;
+            height: 43px;
+            margin: 7px auto;
+            border-radius: 50%;
+            background: #22272c;
+            border: 3px solid #111;
+            box-shadow: inset 0 0 8px #000;
+            transition: .3s ease;
+        }
 
-    .roja.activa {
-      background: #ff2424;
-      box-shadow: 0 0 25px #ff2424;
-    }
+        .roja.activa {
+            background: #ff2424;
+            box-shadow: 0 0 25px #ff2424;
+        }
 
-    .amarilla.activa {
-      background: #ffd21c;
-      box-shadow: 0 0 25px #ffd21c;
-    }
+        .amarilla.activa {
+            background: #ffd21c;
+            box-shadow: 0 0 25px #ffd21c;
+        }
 
-    .verde.activa {
-      background: #20e66b;
-      box-shadow: 0 0 28px #20e66b;
-    }
+        .verde.activa {
+            background: #20e66b;
+            box-shadow: 0 0 28px #20e66b;
+        }
 
-    .boton {
-      padding: 16px 27px;
-      border: none;
-      border-radius: 50px;
-      background: linear-gradient(135deg, #ffe16b, #f39b16);
-      color: #171717;
-      font-family: 'Russo One', sans-serif;
-      font-size: 15px;
-      cursor: pointer;
-      box-shadow: 0 6px 25px #0008;
-      transition: transform .2s;
-    }
+        .boton {
+            padding: 16px 27px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffe16b, #f39b16);
+            color: #171717;
+            font-family: 'Russo One', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px #0008;
+        }
 
-    .boton:active {
-      transform: scale(.96);
-    }
+        .boton:active {
+            transform: scale(.96);
+        }
 
-    @media (max-width: 380px) {
-      .subtitulo {
-        font-size: 15px;
-      }
+        /* INVITACIÓN */
 
-      .titulo {
-        font-size: 38px;
-      }
-    }
-  </style>
+        .invitacion {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+                url("https://raw.githubusercontent.com/KimAlfaro331/cumple-santi-cars/main/fondo-radiador-springs.jpeg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .dato-invitacion {
+            font-family: 'Racing Sans One', sans-serif;
+            opacity: 0;
+            text-shadow: 2px 3px 5px black;
+            margin: 12px 0;
+            font-weight: normal;
+            white-space: pre-line;
+            animation: aparecer 1s ease forwards;
+        }
+
+        .titulo-invitacion {
+            font-size: 28px;
+            animation-delay: 0.5s;
+        }
+
+        .nombre-invitacion {
+            font-size: clamp(34px, 9vw, 44px);
+            color: #ff2020;
+            text-shadow:
+                3px 3px 0 #790000,
+                0 0 12px rgba(255, 30, 30, 0.8),
+                2px 4px 8px black;
+            line-height: 1.25;
+            margin: 22px 0;
+            animation-delay: 1.5s;
+        }
+
+        .meta-invitacion {
+            font-size: 23px;
+            animation-delay: 2.5s;
+        }
+
+        .meta-invitacion::before,
+        .meta-invitacion::after {
+            content: "🏁";
+            display: inline-block;
+            margin: 0 8px;
+            animation: bandera 0.6s ease-in-out infinite alternate;
+        }
+
+        .meta-invitacion::after {
+            animation-delay: 0.3s;
+        }
+
+        .datos-invitacion {
+            font-size: 22px;
+            line-height: 1.7;
+            animation-delay: 3.5s;
+        }
+
+        .lugar-invitacion {
+            font-size: 18px;
+            line-height: 1.6;
+            animation-delay: 4.5s;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bandera {
+            from {
+                transform: rotate(-15deg) scale(1);
+            }
+            to {
+                transform: rotate(15deg) scale(1.15);
+            }
+        }
+
+        /* BOTÓN DE CONFIRMACIÓN */
+
+        .boton-confirmar {
+            display: none;
+            margin-top: 25px;
+            padding: 15px 22px;
+            font-size: 18px;
+            font-family: 'Racing Sans One', sans-serif;
+            background: #d71920;
+            color: white;
+            border: 3px solid white;
+            border-radius: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 1s ease;
+            box-shadow: 0 5px 20px #0009;
+        }
+
+        .boton-confirmar:active {
+            transform: scale(.96);
+        }
+
+        /* BANDERA FINAL */
+
+        .bandera-final {
+            position: fixed;
+            top: 0;
+            left: -120%;
+            width: 120%;
+            height: 100%;
+            background:
+                repeating-conic-gradient(
+                    #fff 0% 25%,
+                    #000 0% 50%
+                ) 0 0 / 60px 60px;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            transition: left 1.2s ease-in-out;
+            pointer-events: none;
+        }
+
+        @media (max-width: 380px) {
+            .subtitulo {
+                font-size: 15px;
+            }
+
+            .titulo {
+                font-size: 38px;
+            }
+
+            .datos-invitacion {
+                font-size: 19px;
+            }
+
+            .lugar-invitacion {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <main class="entrada">
-    <div class="contenido">
+    <main class="entrada">
+        <div class="contenido">
 
-      <h1 class="titulo">
-        ¡PREPARA<br>
-        EL <span>MOTOR!</span>
-      </h1>
+            <h1 class="titulo">
+                ¡PREPARA<br>
+                EL <span>MOTOR!</span>
+            </h1>
 
-      <p class="subtitulo">
-        Una gran aventura está por comenzar...
-      </p>
+            <p class="subtitulo">
+                Una gran aventura está por comenzar...
+            </p>
 
-      <div class="semaforo">
-        <div class="luz roja activa" id="roja"></div>
-        <div class="luz amarilla" id="amarilla"></div>
-        <div class="luz verde" id="verde"></div>
-      </div>
+            <div class="semaforo">
+                <div class="luz roja activa" id="roja"></div>
+                <div class="luz amarilla" id="amarilla"></div>
+                <div class="luz verde" id="verde"></div>
+            </div>
 
-      <button class="boton" id="boton" onclick="arrancar()">
-        ¡ARRANCAR!
-      </button>
+            <button class="boton" id="boton" onclick="arrancar()">
+                ¡ARRANCAR!
+            </button>
 
-    </div>
-  </main>
+        </div>
+    </main>
 
-  <script>
-    function arrancar() {
-    const roja = document.getElementById("roja");
-    const amarilla = document.getElementById("amarilla");
-    const verde = document.getElementById("verde");
-    const boton = document.getElementById("boton");
+    <script>
+        function arrancar() {
 
-    boton.disabled = true;
+            const roja = document.getElementById("roja");
+            const amarilla = document.getElementById("amarilla");
+            const verde = document.getElementById("verde");
+            const boton = document.getElementById("boton");
 
-    // Luz amarilla
-    roja.classList.remove("activa");
-    amarilla.classList.add("activa");
+            boton.disabled = true;
 
-    setTimeout(() => {
-        // Luz verde
-        amarilla.classList.remove("activa");
-        verde.classList.add("activa");
-    }, 1000);
+            roja.classList.remove("activa");
+            amarilla.classList.add("activa");
 
-    setTimeout(() => {
-     document.querySelector("main.entrada").style.display = "none";
-        // Reproducir video de Cars
-        const contenedor = document.createElement("div");
+            setTimeout(() => {
+                amarilla.classList.remove("activa");
+                verde.classList.add("activa");
+            }, 1000);
 
-contenedor.style.position = "fixed";
-contenedor.style.inset = "0";
-contenedor.style.width = "100%";
-contenedor.style.height = "100%";
-contenedor.style.background = "black";
-contenedor.style.zIndex = "9999";
-contenedor.style.overflow = "hidden";
+            setTimeout(() => {
 
-// Fondo ampliado y desenfocado
-const fondo = document.createElement("video");
-fondo.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
-fondo.autoplay = true;
-fondo.loop = true;
-fondo.muted = true;
-fondo.playsInline = true;
+                document.querySelector("main.entrada").style.display = "none";
 
-fondo.style.position = "absolute";
-fondo.style.width = "100%";
-fondo.style.height = "100%";
-fondo.style.objectFit = "cover";
-fondo.style.filter = "blur(18px)";
-fondo.style.transform = "scale(1.15)";
+                const contenedor = document.createElement("div");
 
-// Video principal completo
-const video = document.createElement("video");
-video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
-video.autoplay = true;
-video.playsInline = true;
-video.controls = false;
-video.muted = true;
+                contenedor.style.position = "fixed";
+                contenedor.style.inset = "0";
+                contenedor.style.width = "100%";
+                contenedor.style.height = "100%";
+                contenedor.style.background = "black";
+                contenedor.style.zIndex = "9999";
+                contenedor.style.overflow = "hidden";
 
-video.style.position = "absolute";
-video.style.width = "100%";
-video.style.height = "100%";
-video.style.objectFit = "cover";
+                // VIDEO DE FONDO DESENFOCADO
 
-contenedor.appendChild(fondo);
-contenedor.appendChild(video);
-document.body.appendChild(contenedor);
+                const fondo = document.createElement("video");
 
-fondo.play();
-video.play();
+                fondo.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+                fondo.autoplay = true;
+                fondo.loop = true;
+                fondo.muted = true;
+                fondo.playsInline = true;
 
-video.onended = function() {
+                fondo.style.position = "absolute";
+                fondo.style.width = "100%";
+                fondo.style.height = "100%";
+                fondo.style.objectFit = "cover";
+                fondo.style.filter = "blur(18px)";
+                fondo.style.transform = "scale(1.15)";
 
-    // Desvanecer el video
-    contenedor.style.transition = "opacity 1.5s ease";
-    contenedor.style.opacity = "0";
+                // VIDEO PRINCIPAL
 
-    setTimeout(() => {
-        contenedor.remove();
-     document.querySelector("main.entrada").remove();
+                const video = document.createElement("video");
 
-        // Crear pantalla de invitación
-        const invitacion = document.createElement("div");
+                video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+                video.autoplay = true;
+                video.playsInline = true;
+                video.controls = false;
+                video.muted = true;
 
-        invitacion.style.position = "fixed";
-        invitacion.style.inset = "0";
-        invitacion.style.width = "100%";
-        invitacion.style.height = "100%";
-        invitacion.style.zIndex = "9999";
-        invitacion.style.backgroundImage =
-        "url('https://raw.githubusercontent.com/KimAlfaro331/cumple-santi-cars/main/fondo-radiador-springs.jpeg')";
-        invitacion.style.backgroundSize = "cover";
-        invitacion.style.backgroundPosition = "center";
-        invitacion.style.backgroundColor = "rgba(0, 0, 0, 0.45)";
-        invitacion.style.backgroundBlendMode = "multiply";
-        invitacion.style.display = "flex";
-        invitacion.style.flexDirection = "column";
-        invitacion.style.alignItems = "center";
-        invitacion.style.justifyContent = "center";
-        invitacion.style.textAlign = "center";
-        invitacion.style.padding = "25px";
-        invitacion.style.boxSizing = "border-box";
-        invitacion.style.color = "white";
-        invitacion.style.fontFamily = "'Russo One', sans-serif";
-        invitacion.style.opacity = "0";
-        invitacion.style.transition = "opacity 1.5s ease";
+                video.style.position = "absolute";
+                video.style.width = "100%";
+                video.style.height = "100%";
+                video.style.objectFit = "cover";
 
-      invitacion.innerHTML = `
-    <div class="dato-invitacion titulo-invitacion"></div>
-    <div class="dato-invitacion nombre-invitacion"></div>
-    <div class="dato-invitacion meta-invitacion"></div>
-    <div class="dato-invitacion datos-invitacion"></div>
-    <div class="dato-invitacion lugar-invitacion"></div>
-`;
+                contenedor.appendChild(fondo);
+                contenedor.appendChild(video);
+                document.body.appendChild(contenedor);
 
-const estilos = document.createElement("style");
+                fondo.play().catch(() => {});
+                video.play().catch(() => {});
 
-estilos.innerHTML = `
-    .dato-invitacion {
-    font-family: 'Russo One', sans-serif;
-    opacity: 0;
-    animation: aparecer 1s ease forwards;
-    text-shadow: 2px 3px 5px black;
-    margin: 12px 0;
-    font-weight: normal;
-}
+                video.onended = function() {
 
-    .titulo-invitacion {
-        font-size: 28px;
-        animation-delay: 0.5s;
-    }
+                    contenedor.style.transition = "opacity 1.5s ease";
+                    contenedor.style.opacity = "0";
 
-   .nombre-invitacion {
-    font-size: clamp(34px, 9vw, 44px);
-    color: #ff2020;
-    text-shadow:
-        3px 3px 0 #790000,
-        0 0 12px rgba(255, 30, 30, 0.8),
-        2px 4px 8px black;
-    line-height: 1.25;
-    margin: 22px 0;
-    animation-delay: 1.5s;
-}
+                    setTimeout(() => {
 
-   .meta-invitacion {
-    font-size: 23px;
-    animation-delay: 2.5s;
-}
+                        contenedor.remove();
+                        document.querySelector("main.entrada").remove();
 
-.meta-invitacion::before,
-.meta-invitacion::after {
-    content: "🏁";
-    display: inline-block;
-    margin: 0 8px;
-    animation: bandera 0.6s ease-in-out infinite alternate;
-}
+                        // CREAR INVITACIÓN
 
-.meta-invitacion::after {
-    animation-delay: 0.3s;
-}
+                        const invitacion = document.createElement("div");
+                        invitacion.className = "invitacion";
 
-@keyframes bandera {
-    from {
-        transform: rotate(-15deg) scale(1);
-    }
-    to {
-        transform: rotate(15deg) scale(1.15);
-    }
-}
-    .datos-invitacion {
-        font-size: 22px;
-        line-height: 1.7;
-        animation-delay: 3.5s;
-    }
+                        invitacion.innerHTML = `
+                            <div class="dato-invitacion titulo-invitacion"></div>
+                            <div class="dato-invitacion nombre-invitacion"></div>
+                            <div class="dato-invitacion meta-invitacion"></div>
+                            <div class="dato-invitacion datos-invitacion"></div>
+                            <div class="dato-invitacion lugar-invitacion"></div>
+                        `;
 
-    .lugar-invitacion {
-        font-size: 18px;
-        line-height: 1.6;
-        animation-delay: 4.5s;
-    }
+                        document.body.appendChild(invitacion);
 
-    @keyframes aparecer {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
+                        const elementos = [
+                            invitacion.querySelector(".titulo-invitacion"),
+                            invitacion.querySelector(".nombre-invitacion"),
+                            invitacion.querySelector(".meta-invitacion"),
+                            invitacion.querySelector(".datos-invitacion"),
+                            invitacion.querySelector(".lugar-invitacion")
+                        ];
+
+                        const frases = [
+                            "¡ESTÁS INVITADO!",
+                            "¡SANTI CUMPLE 3 AÑOS!",
+                            "¡NOS VEMOS EN LA META!",
+                            "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
+                            "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
+                        ];
+
+                        // BOTÓN DE CONFIRMACIÓN
+
+                        const botonConfirmar = document.createElement("button");
+
+                        botonConfirmar.className = "boton-confirmar";
+                        botonConfirmar.textContent = "¡VOY A LA CARRERA! 🏁";
+
+                        invitacion.appendChild(botonConfirmar);
+
+                        // BANDERA DE CARRERAS
+
+                        const banderaFinal = document.createElement("div");
+
+                        banderaFinal.className = "bandera-final";
+                        banderaFinal.textContent = "🏁";
+
+                        invitacion.appendChild(banderaFinal);
+
+                        // CONFIRMAR POR WHATSAPP
+
+                        botonConfirmar.addEventListener("click", function() {
+
+                            botonConfirmar.disabled = true;
+
+                            banderaFinal.style.left = "100%";
+
+                            setTimeout(() => {
+
+                                const mensaje =
+                                    "¡Hola! 🏎‍🟀 Quiero confirmar mi asistencia al cumpleaños número 3 de Santi. 🎉 ¡Nos vemos en la meta! 🏁";
+
+                                window.location.href =
+                                    "https://wa.me/50688032642?text=" +
+                                    encodeURIComponent(mensaje);
+
+                            }, 1300);
+
+                        });
+
+                        // ESCRITURA ANIMADA
+
+                        async function escribirTexto(elemento, frase) {
+
+                            elemento.style.opacity = "1";
+
+                            for (const letra of frase) {
+                                elemento.textContent += letra;
+                                await new Promise(resolve =>
+                                    setTimeout(resolve, 100)
+                                );
+                            }
+                        }
+
+                        async function mostrarInvitacion() {
+
+                            for (let i = 0; i < elementos.length; i++) {
+
+                                await escribirTexto(elementos[i], frases[i]);
+
+                                await new Promise(resolve =>
+                                    setTimeout(resolve, 1300)
+                                );
+                            }
+
+                            botonConfirmar.style.display = "block";
+
+                            setTimeout(() => {
+                                botonConfirmar.style.opacity = "1";
+                            }, 100);
+                        }
+
+                        setTimeout(() => {
+                            invitacion.style.opacity = "1";
+                        }, 100);
+
+                        mostrarInvitacion();
+
+                    }, 1500);
+                };
+
+            }, 1700);
         }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-`;
-
-        document.head.appendChild(estilos);
-        document.body.appendChild(invitacion);
-     const elementos = [
-    invitacion.querySelector(".titulo-invitacion"),
-    invitacion.querySelector(".nombre-invitacion"),
-    invitacion.querySelector(".meta-invitacion"),
-    invitacion.querySelector(".datos-invitacion"),
-    invitacion.querySelector(".lugar-invitacion")
-];
-
-const frases = [
-    "ESTÁS INVITADO",
-    "¡SANTI CUMPLE 3 AÑOS!",
-    "NOS VEMOS EN LA META",
-    "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
-    "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
-];
-
-async function escribirTexto(elemento, frase) {
-    elemento.style.opacity = "1";
-
-    for (let letra of frase) {
-        elemento.textContent += letra;
-        await new Promise(resolve => setTimeout(resolve, 100));
-    }
-}
-
-const botonConfirmar = document.createElement("button");
-
-botonConfirmar.textContent = "¡VOY A LA CARRERA! 🏁";
-botonConfirmar.style.display = "none";
-botonConfirmar.style.marginTop = "25px";
-botonConfirmar.style.padding = "15px 22px";
-botonConfirmar.style.fontSize = "18px";
-botonConfirmar.style.fontFamily = "'Racing Sans One', sans-serif";
-botonConfirmar.style.background = "#d71920";
-botonConfirmar.style.color = "white";
-botonConfirmar.style.border = "3px solid white";
-botonConfirmar.style.borderRadius = "12px";
-botonConfirmar.style.cursor = "pointer";
-botonConfirmar.style.opacity = "0";
-botonConfirmar.style.transition = "opacity 1s ease";
-
-invitacion.appendChild(botonConfirmar);
-
-const banderaFinal = document.createElement("div");
-
-banderaFinal.textContent = "🏁";
-banderaFinal.style.position = "fixed";
-banderaFinal.style.top = "0";
-banderaFinal.style.left = "-120%";
-banderaFinal.style.width = "120%";
-banderaFinal.style.height = "100%";
-banderaFinal.style.background = "repeating-conic-gradient(#fff 0% 25%, #000 0% 50%) 0 0 / 60px 60px";
-banderaFinal.style.zIndex = "10000";
-banderaFinal.style.display = "flex";
-banderaFinal.style.alignItems = "center";
-banderaFinal.style.justifyContent = "center";
-banderaFinal.style.fontSize = "100px";
-banderaFinal.style.transition = "left 1.2s ease-in-out";
-
-invitacion.appendChild(banderaFinal);
-
-botonConfirmar.addEventListener("click", function() {
-
-    botonConfirmar.disabled = true;
-
-    banderaFinal.style.left = "100%";
-
-    setTimeout(() => {
-        window.location.href =
-        "https://wa.me/50688032642?text=" +
-        encodeURIComponent("¡Hola! 🏎‍🟀 Quiero confirmar mi asistencia al cumpleaños número 3 de Santi. 🎉 ¡Nos vemos en la meta! 🏁");
-    }, 1300);
-
-});
-
-async function mostrarInvitacion() {
-    for (let i = 0; i < elementos.length; i++) {
-        await escribirTexto(elementos[i], frases[i]);
-        await new Promise(resolve => setTimeout(resolve, 1300));
-    }
-
-    botonConfirmar.style.display = "block";
-
-    setTimeout(() => {
-        botonConfirmar.style.opacity = "1";
-    }, 100);
-}
-
-mostrarInvitacion();
-
-        setTimeout(() => {
-            invitacion.style.opacity = "1";
-        }, 100);
-
-    }, 1500);
-};
-    }, 1700);
-}
-  </script>
+    </script>
 
 </body>
 </html>
