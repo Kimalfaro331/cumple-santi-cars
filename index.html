@@ -1,157 +1,186 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santi's 3rd Birthday</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071225">
+  <title>Una aventura está por comenzar</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 
-        body {
-            background: #080b12;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .inicio {
-            text-align: center;
-            padding: 25px;
-        }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #071225;
+      color: white;
+    }
 
-        .titulo {
-            color: #ffcc00;
-            font-size: 32px;
-            font-weight: 900;
-            margin-bottom: 15px;
-            letter-spacing: 3px;
-        }
+    .entrada {
+      min-height: 100svh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+      overflow: hidden;
 
-        .subtitulo {
-            color: #ffffff;
-            font-size: 15px;
-            margin-bottom: 35px;
-        }
+      background:
+        linear-gradient(
+          rgba(3, 7, 18, 0.48),
+          rgba(3, 7, 18, 0.62)
+        ),
+       url("https://i.ibb.co/Y758KnJR/Whats-App-Image-2026-12-02-at-10-21-18.jpg") center center / cover no-repeat;
+    }
 
-        .semaforo {
-            background: #252a32;
-            width: 95px;
-            padding: 15px;
-            border-radius: 25px;
-            margin: 0 auto 35px;
-            box-shadow: 0 0 30px #000;
-        }
+    .contenido {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
 
-        .luz {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            background: #383838;
-            margin: 10px auto;
-            transition: 0.5s;
-        }
+    .titulo {
+      font-family: 'Russo One', sans-serif;
+      font-size: clamp(39px, 10vw, 58px);
+      line-height: 1.08;
+      text-shadow: 0 4px 15px #000;
+      margin-bottom: 16px;
+    }
 
-        .rojo {
-            background: #ff2525;
-            box-shadow: 0 0 25px #ff2525;
-        }
+    .titulo span {
+      color: #ffd23f;
+    }
 
-        .amarillo {
-            background: #ffcc00;
-            box-shadow: 0 0 25px #ffcc00;
-        }
+    .subtitulo {
+      font-size: 17px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px #000;
+      margin-bottom: 28px;
+    }
 
-        .verde {
-            background: #00e676;
-            box-shadow: 0 0 25px #00e676;
-        }
+    .semaforo {
+      width: 82px;
+      padding: 10px;
+      margin: 0 auto 28px;
+      border: 4px solid #555;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #333, #080808);
+      box-shadow: 0 10px 30px #000;
+    }
 
-        .boton {
-            background: #e51c23;
-            color: white;
-            border: none;
-            padding: 18px 35px;
-            font-size: 17px;
-            font-weight: bold;
-            border-radius: 40px;
-            cursor: pointer;
-            box-shadow: 0 5px 0 #8c1015;
-        }
+    .luz {
+      width: 43px;
+      height: 43px;
+      margin: 7px auto;
+      border-radius: 50%;
+      background: #22272c;
+      border: 3px solid #111;
+      box-shadow: inset 0 0 8px #000;
+      transition: .3s ease;
+    }
 
-        .boton:active {
-            transform: translateY(4px);
-            box-shadow: none;
-        }
+    .roja.activa {
+      background: #ff2424;
+      box-shadow: 0 0 25px #ff2424;
+    }
 
-        .pie {
-            margin-top: 35px;
-            color: #9299a5;
-            font-size: 12px;
-            letter-spacing: 2px;
-        }
-    </style>
+    .amarilla.activa {
+      background: #ffd21c;
+      box-shadow: 0 0 25px #ffd21c;
+    }
+
+    .verde.activa {
+      background: #20e66b;
+      box-shadow: 0 0 28px #20e66b;
+    }
+
+    .boton {
+      padding: 16px 27px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ffe16b, #f39b16);
+      color: #171717;
+      font-family: 'Russo One', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 25px #0008;
+      transition: transform .2s;
+    }
+
+    .boton:active {
+      transform: scale(.96);
+    }
+
+    @media (max-width: 380px) {
+      .subtitulo {
+        font-size: 15px;
+      }
+
+      .titulo {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <main class="inicio">
+  <main class="entrada">
+    <div class="contenido">
 
-        <h1 class="titulo">¡PREPARA EL MOTOR!</h1>
+      <h1 class="titulo">
+        ¡PREPARA<br>
+        EL <span>MOTOR!</span>
+      </h1>
 
-        <p class="subtitulo">
-            Una gran aventura está por comenzar...
-        </p>
+      <p class="subtitulo">
+        Una gran aventura está por comenzar...
+      </p>
 
-        <div class="semaforo">
-            <div class="luz rojo" id="rojo"></div>
-            <div class="luz" id="amarillo"></div>
-            <div class="luz" id="verde"></div>
-        </div>
+      <div class="semaforo">
+        <div class="luz roja activa" id="roja"></div>
+        <div class="luz amarilla" id="amarilla"></div>
+        <div class="luz verde" id="verde"></div>
+      </div>
 
-        <button class="boton" onclick="comenzar()">
-            🏁 ¡COMENZAR!
-        </button>
+      <button class="boton" id="boton" onclick="arrancar()">
+        ¡ARRANCAR!
+      </button>
 
-        <p class="pie">
-            SANTI'S 3RD BIRTHDAY
-        </p>
+    </div>
+  </main>
 
-    </main>
+  <script>
+    function arrancar() {
+      const roja = document.getElementById("roja");
+      const amarilla = document.getElementById("amarilla");
+      const verde = document.getElementById("verde");
+      const boton = document.getElementById("boton");
 
-    <script>
-        function comenzar() {
+      boton.disabled = true;
 
-            document.getElementById("rojo")
-                .className = "luz";
+      roja.classList.remove("activa");
+      amarilla.classList.add("activa");
 
-            document.getElementById("amarillo")
-                .className = "luz amarillo";
+      setTimeout(() => {
+        amarilla.classList.remove("activa");
+        verde.classList.add("activa");
+      }, 1000);
 
-            setTimeout(() => {
-
-                document.getElementById("amarillo")
-                    .className = "luz";
-
-                document.getElementById("verde")
-                    .className = "luz verde";
-
-            }, 1000);
-
-            setTimeout(() => {
-                alert("¡ARRANCA LA AVENTURA DE SANTI! 🏎‍🟀");
-            }, 1800);
-
-        }
-    </script>
+      setTimeout(() => {
+        boton.textContent = "¡MOTOR EN MARCHA!";
+        boton.disabled = false;
+      }, 1700);
+    }
+  </script>
 
 </body>
 </html>
