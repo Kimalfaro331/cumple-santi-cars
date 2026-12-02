@@ -247,6 +247,8 @@ video.onended = function() {
         "url('https://raw.githubusercontent.com/KimAlfaro331/cumple-santi-cars/main/fondo-radiador-springs.jpeg')";
         invitacion.style.backgroundSize = "cover";
         invitacion.style.backgroundPosition = "center";
+        invitacion.style.backgroundColor = "rgba(0, 0, 0, 0.45)";
+        invitacion.style.backgroundBlendMode = "multiply";
         invitacion.style.display = "flex";
         invitacion.style.flexDirection = "column";
         invitacion.style.alignItems = "center";
@@ -255,22 +257,16 @@ video.onended = function() {
         invitacion.style.padding = "25px";
         invitacion.style.boxSizing = "border-box";
         invitacion.style.color = "white";
-        invitacion.style.fontFamily = "Arial, sans-serif";
+        invitacion.style.fontFamily = "'Arial Black', Impact, sans-serif"
         invitacion.style.opacity = "0";
         invitacion.style.transition = "opacity 1.5s ease";
 
-       invitacion.innerHTML = `
-    <div class="dato-invitacion titulo-invitacion">¡ESTÁS INVITADO!</div>
-    <div class="dato-invitacion nombre-invitacion">¡SANTI CUMPLE 3 AÑOS!</div>
-    <div class="dato-invitacion meta-invitacion">¡NOS VEMOS EN LA META! 🏁</div>
-    <div class="dato-invitacion datos-invitacion">
-        DOMINGO 20 DE DICIEMBRE<br>
-        11:30 A. M.
-    </div>
-    <div class="dato-invitacion lugar-invitacion">
-        CASA DE HABITACIÓN<br>
-        SAN PEDRO, SANTA BÁRBARA
-    </div>
+      invitacion.innerHTML = `
+    <div class="dato-invitacion titulo-invitacion"></div>
+    <div class="dato-invitacion nombre-invitacion"></div>
+    <div class="dato-invitacion meta-invitacion"></div>
+    <div class="dato-invitacion datos-invitacion"></div>
+    <div class="dato-invitacion lugar-invitacion"></div>
 `;
 
 const estilos = document.createElement("style");
@@ -291,7 +287,7 @@ estilos.innerHTML = `
 
     .nombre-invitacion {
         font-size: 32px;
-        color: #ffd43b;
+        color: #ff2020;
         animation-delay: 1.5s;
     }
 
@@ -326,6 +322,39 @@ estilos.innerHTML = `
 
         document.head.appendChild(estilos);
         document.body.appendChild(invitacion);
+     const elementos = [
+    invitacion.querySelector(".titulo-invitacion"),
+    invitacion.querySelector(".nombre-invitacion"),
+    invitacion.querySelector(".meta-invitacion"),
+    invitacion.querySelector(".datos-invitacion"),
+    invitacion.querySelector(".lugar-invitacion")
+];
+
+const frases = [
+    "¡ESTÁS INVITADO!",
+    "¡SANTI CUMPLE 3 AÑOS!",
+    "¡NOS VEMOS EN LA META! 🏁",
+    "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
+    "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
+];
+
+async function escribirTexto(elemento, frase) {
+    elemento.style.opacity = "1";
+
+    for (let letra of frase) {
+        elemento.textContent += letra;
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+}
+
+async function mostrarInvitacion() {
+    for (let i = 0; i < elementos.length; i++) {
+        await escribirTexto(elementos[i], frases[i]);
+        await new Promise(resolve => setTimeout(resolve, 1300));
+    }
+}
+
+mostrarInvitacion();
 
         setTimeout(() => {
             invitacion.style.opacity = "1";
