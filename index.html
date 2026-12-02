@@ -511,15 +511,20 @@ const frases = [
 
                         async function escribirTexto(elemento, frase) {
 
-                            elemento.style.opacity = "1";
+    if (elemento.classList.contains("numero-invitacion")) {
+        elemento.style.animation =
+            "entradaNumero 0.9s cubic-bezier(.17,.89,.32,1.49) both";
+    }
 
-                            for (const letra of frase) {
-                                elemento.textContent += letra;
-                                await new Promise(resolve =>
-                                    setTimeout(resolve, 100)
-                                );
-                            }
-                        }
+    elemento.style.opacity = "1";
+
+    for (const letra of frase) {
+        elemento.textContent += letra;
+        await new Promise(resolve =>
+            setTimeout(resolve, 100)
+        );
+    }
+}
 
                         async function mostrarInvitacion() {
 
