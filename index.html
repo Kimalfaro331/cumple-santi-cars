@@ -512,6 +512,10 @@ const frases = [
                         async function escribirTexto(elemento, frase) {
 
     if (elemento.classList.contains("numero-invitacion")) {
+        elemento.style.animation = "none";
+
+        void elemento.offsetWidth;
+
         elemento.style.animation =
             "entradaNumero 0.9s cubic-bezier(.17,.89,.32,1.49) both";
     }
@@ -520,6 +524,7 @@ const frases = [
 
     for (const letra of frase) {
         elemento.textContent += letra;
+
         await new Promise(resolve =>
             setTimeout(resolve, 100)
         );
