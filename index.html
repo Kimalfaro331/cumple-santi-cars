@@ -375,19 +375,7 @@ async function escribirTexto(elemento, frase) {
     }
 }
 
-async function mostrarInvitacion() {
-    for (let i = 0; i < elementos.length; i++) {
-        await escribirTexto(elementos[i], frases[i]);
-        await new Promise(resolve => setTimeout(resolve, 1300));
-    }
-
-    botonConfirmar.style.display = "block";
-
-    setTimeout(() => {
-        botonConfirmar.style.opacity = "1";
-    }, 100);
-}
-     const botonConfirmar = document.createElement("button");
+const botonConfirmar = document.createElement("button");
 
 botonConfirmar.textContent = "¡VOY A LA CARRERA! 🏁";
 botonConfirmar.style.display = "none";
@@ -400,21 +388,11 @@ botonConfirmar.style.color = "white";
 botonConfirmar.style.border = "3px solid white";
 botonConfirmar.style.borderRadius = "12px";
 botonConfirmar.style.cursor = "pointer";
+botonConfirmar.style.opacity = "0";
+botonConfirmar.style.transition = "opacity 1s ease";
 
 invitacion.appendChild(botonConfirmar);
-    botonConfirmar.addEventListener("click", function() {
 
-    botonConfirmar.disabled = true;
-
-    banderaFinal.style.left = "100%";
-
-    setTimeout(() => {
-        window.location.href =
-        "https://wa.me/50688032642?text=" +
-        encodeURIComponent("¡Hola! 🏎‍🟀 Quiero confirmar mi asistencia al cumpleaños número 3 de Santi. 🎉 ¡Nos vemos en la meta! 🏁");
-    }, 1300);
-
-});
 const banderaFinal = document.createElement("div");
 
 banderaFinal.textContent = "🏁";
@@ -432,13 +410,33 @@ banderaFinal.style.fontSize = "100px";
 banderaFinal.style.transition = "left 1.2s ease-in-out";
 
 invitacion.appendChild(banderaFinal);
-     botonConfirmar.style.opacity = "0";
-botonConfirmar.style.transition = "opacity 1s ease";
+
+botonConfirmar.addEventListener("click", function() {
+
+    botonConfirmar.disabled = true;
+
+    banderaFinal.style.left = "100%";
+
+    setTimeout(() => {
+        window.location.href =
+        "https://wa.me/50688032642?text=" +
+        encodeURIComponent("¡Hola! 🏎‍🟀 Quiero confirmar mi asistencia al cumpleaños número 3 de Santi. 🎉 ¡Nos vemos en la meta! 🏁");
+    }, 1300);
+
+});
+
+async function mostrarInvitacion() {
+    for (let i = 0; i < elementos.length; i++) {
+        await escribirTexto(elementos[i], frases[i]);
+        await new Promise(resolve => setTimeout(resolve, 1300));
+    }
+
+    botonConfirmar.style.display = "block";
 
     setTimeout(() => {
         botonConfirmar.style.opacity = "1";
     }, 100);
-}, 1000);
+}
 
 mostrarInvitacion();
 
