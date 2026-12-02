@@ -160,33 +160,49 @@
 
   <script>
     function arrancar() {
+    const roja = document.getElementById("roja");
+    const amarilla = document.getElementById("amarilla");
+    const verde = document.getElementById("verde");
     const boton = document.getElementById("boton");
 
     boton.disabled = true;
 
-    const video = document.createElement("video");
+    // Luz amarilla
+    roja.classList.remove("activa");
+    amarilla.classList.add("activa");
 
-    video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
-    video.autoplay = true;
-    video.playsInline = true;
-    video.controls = false;
-    video.muted = true;
+    setTimeout(() => {
+        // Luz verde
+        amarilla.classList.remove("activa");
+        verde.classList.add("activa");
+    }, 1000);
 
-    video.style.position = "fixed";
-    video.style.inset = "0";
-    video.style.width = "100%";
-    video.style.height = "100%";
-    video.style.objectFit = "cover";
-    video.style.zIndex = "9999";
-    video.style.background = "black";
+    setTimeout(() => {
+        // Reproducir video de Cars
+        const video = document.createElement("video");
 
-    document.body.appendChild(video);
+        video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+        video.autoplay = true;
+        video.playsInline = true;
+        video.controls = false;
+        video.muted = true;
 
-    video.play();
+        video.style.position = "fixed";
+        video.style.inset = "0";
+        video.style.width = "100%";
+        video.style.height = "100%";
+        video.style.objectFit = "cover";
+        video.style.zIndex = "9999";
+        video.style.background = "black";
 
-    video.onended = function() {
-        video.remove();
-    };
+        document.body.appendChild(video);
+
+        video.play();
+
+        video.onended = function() {
+            video.remove();
+        };
+    }, 1700);
 }
   </script>
 
