@@ -402,11 +402,17 @@ botonConfirmar.style.borderRadius = "12px";
 botonConfirmar.style.cursor = "pointer";
 
 invitacion.appendChild(botonConfirmar);
-     botonConfirmar.addEventListener("click", function() {
+    botonConfirmar.addEventListener("click", function() {
 
     botonConfirmar.disabled = true;
 
-    banderaFinal.style.left = "0";
+    banderaFinal.style.left = "100%";
+
+    setTimeout(() => {
+        window.location.href =
+        "https://wa.me/50688032642?text=" +
+        encodeURIComponent("¡Hola! 🏎‍🟀 Quiero confirmar mi asistencia al cumpleaños número 3 de Santi. 🎉 ¡Nos vemos en la meta! 🏁");
+    }, 1300);
 
 });
 const banderaFinal = document.createElement("div");
