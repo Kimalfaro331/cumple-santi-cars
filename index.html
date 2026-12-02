@@ -306,6 +306,11 @@
             const boton = document.getElementById("boton");
 
             boton.disabled = true;
+            const audioMotor = new Audio(
+    "https://res.cloudinary.com/pbvi74j8/video/upload/v1796246541/WhatsApp_Audio_2026-12-02_at_15.22.08.mp3"
+);
+
+audioMotor.play().catch(() => {});
 
             roja.classList.remove("activa");
             amarilla.classList.add("activa");
@@ -315,9 +320,14 @@
                 verde.classList.add("activa");
             }, 1000);
 
-            setTimeout(() => {
+            audioMotor.onended = function() {
+                const audioCarrera = new Audio(
+    "https://res.cloudinary.com/pbvi74j8/video/upload/v1796246330/WhatsApp_Audio_2026-12-02_at_15.18.03.mp3"
+);
 
-                document.querySelector("main.entrada").style.display = "none";
+audioCarrera.play().catch(() => {});
+
+    document.querySelector("main.entrada").style.display = "none";
 
                 const contenedor = document.createElement("div");
 
@@ -489,7 +499,7 @@
                     }, 1500);
                 };
 
-            }, 1700);
+            };
         }
     </script>
 
