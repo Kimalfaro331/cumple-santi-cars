@@ -179,29 +179,54 @@
 
     setTimeout(() => {
         // Reproducir video de Cars
-        const video = document.createElement("video");
+        const contenedor = document.createElement("div");
 
-        video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
-        video.autoplay = true;
-        video.playsInline = true;
-        video.controls = false;
-        video.muted = true;
+contenedor.style.position = "fixed";
+contenedor.style.inset = "0";
+contenedor.style.width = "100%";
+contenedor.style.height = "100%";
+contenedor.style.background = "black";
+contenedor.style.zIndex = "9999";
+contenedor.style.overflow = "hidden";
 
-        video.style.position = "fixed";
-        video.style.inset = "0";
-        video.style.width = "100%";
-        video.style.height = "100%";
-        video.style.objectFit = "cover";
-        video.style.zIndex = "9999";
-        video.style.background = "black";
+// Fondo ampliado y desenfocado
+const fondo = document.createElement("video");
+fondo.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+fondo.autoplay = true;
+fondo.loop = true;
+fondo.muted = true;
+fondo.playsInline = true;
 
-        document.body.appendChild(video);
+fondo.style.position = "absolute";
+fondo.style.width = "100%";
+fondo.style.height = "100%";
+fondo.style.objectFit = "cover";
+fondo.style.filter = "blur(18px)";
+fondo.style.transform = "scale(1.15)";
 
-        video.play();
+// Video principal completo
+const video = document.createElement("video");
+video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+video.autoplay = true;
+video.playsInline = true;
+video.controls = false;
+video.muted = true;
 
-        video.onended = function() {
-            video.remove();
-        };
+video.style.position = "absolute";
+video.style.width = "100%";
+video.style.height = "100%";
+video.style.objectFit = "contain";
+
+contenedor.appendChild(fondo);
+contenedor.appendChild(video);
+document.body.appendChild(contenedor);
+
+fondo.play();
+video.play();
+
+video.onended = function() {
+    contenedor.remove();
+};
     }, 1700);
 }
   </script>
