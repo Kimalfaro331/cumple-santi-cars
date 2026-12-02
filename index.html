@@ -160,26 +160,34 @@
 
   <script>
     function arrancar() {
-      const roja = document.getElementById("roja");
-      const amarilla = document.getElementById("amarilla");
-      const verde = document.getElementById("verde");
-      const boton = document.getElementById("boton");
+    const boton = document.getElementById("boton");
 
-      boton.disabled = true;
+    boton.disabled = true;
 
-      roja.classList.remove("activa");
-      amarilla.classList.add("activa");
+    const video = document.createElement("video");
 
-      setTimeout(() => {
-        amarilla.classList.remove("activa");
-        verde.classList.add("activa");
-      }, 1000);
+    video.src = "https://res.cloudinary.com/pbvi74j8/video/upload/v1796232688/cars-intro.mp4";
+    video.autoplay = true;
+    video.playsInline = true;
+    video.controls = false;
+    video.muted = true;
 
-      setTimeout(() => {
-        boton.textContent = "¡MOTOR EN MARCHA!";
-        boton.disabled = false;
-      }, 1700);
-    }
+    video.style.position = "fixed";
+    video.style.inset = "0";
+    video.style.width = "100%";
+    video.style.height = "100%";
+    video.style.objectFit = "cover";
+    video.style.zIndex = "9999";
+    video.style.background = "black";
+
+    document.body.appendChild(video);
+
+    video.play();
+
+    video.onended = function() {
+        video.remove();
+    };
+}
   </script>
 
 </body>
