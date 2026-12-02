@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santi's 3rd Birthday</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080b12;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .inicio {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .titulo {
+            color: #ffcc00;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .subtitulo {
+            color: #ffffff;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .semaforo {
+            background: #252a32;
+            width: 95px;
+            padding: 15px;
+            border-radius: 25px;
+            margin: 0 auto 35px;
+            box-shadow: 0 0 30px #000;
+        }
+
+        .luz {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #383838;
+            margin: 10px auto;
+            transition: 0.5s;
+        }
+
+        .rojo {
+            background: #ff2525;
+            box-shadow: 0 0 25px #ff2525;
+        }
+
+        .amarillo {
+            background: #ffcc00;
+            box-shadow: 0 0 25px #ffcc00;
+        }
+
+        .verde {
+            background: #00e676;
+            box-shadow: 0 0 25px #00e676;
+        }
+
+        .boton {
+            background: #e51c23;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #8c1015;
+        }
+
+        .boton:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .pie {
+            margin-top: 35px;
+            color: #9299a5;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="inicio">
+
+        <h1 class="titulo">¡PREPARA EL MOTOR!</h1>
+
+        <p class="subtitulo">
+            Una gran aventura está por comenzar...
+        </p>
+
+        <div class="semaforo">
+            <div class="luz rojo" id="rojo"></div>
+            <div class="luz" id="amarillo"></div>
+            <div class="luz" id="verde"></div>
+        </div>
+
+        <button class="boton" onclick="comenzar()">
+            🏁 ¡COMENZAR!
+        </button>
+
+        <p class="pie">
+            SANTI'S 3RD BIRTHDAY
+        </p>
+
+    </main>
+
+    <script>
+        function comenzar() {
+
+            document.getElementById("rojo")
+                .className = "luz";
+
+            document.getElementById("amarillo")
+                .className = "luz amarillo";
+
+            setTimeout(() => {
+
+                document.getElementById("amarillo")
+                    .className = "luz";
+
+                document.getElementById("verde")
+                    .className = "luz verde";
+
+            }, 1000);
+
+            setTimeout(() => {
+                alert("¡ARRANCA LA AVENTURA DE SANTI! 🏎‍🟀");
+            }, 1800);
+
+        }
+    </script>
+
+</body>
+</html>
