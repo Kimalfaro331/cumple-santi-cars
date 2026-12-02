@@ -402,6 +402,13 @@ botonConfirmar.style.borderRadius = "12px";
 botonConfirmar.style.cursor = "pointer";
 
 invitacion.appendChild(botonConfirmar);
+     botonConfirmar.addEventListener("click", function() {
+
+    botonConfirmar.disabled = true;
+
+    banderaFinal.style.left = "0";
+
+});
 const banderaFinal = document.createElement("div");
 
 banderaFinal.textContent = "🏁";
