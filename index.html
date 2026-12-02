@@ -154,6 +154,18 @@
             white-space: pre-line;
             animation: aparecer 1s ease forwards;
         }
+        .nombre-invitacion {
+    color: white;
+}
+
+.numero-invitacion {
+    color: #e3262e;
+    font-size: 65px;
+    font-weight: bold;
+    line-height: 1;
+    margin: 0;
+    text-shadow: 3px 3px 6px black;
+}
 
         .titulo-invitacion {
             font-family: 'Racing Sans One', sans-serif;
@@ -401,6 +413,7 @@ audioCarrera.play().catch(() => {});
                         invitacion.innerHTML = `
                             <div class="dato-invitacion titulo-invitacion"></div>
                             <div class="dato-invitacion nombre-invitacion"></div>
+                            <div class="dato-invitacion numero-invitacion"></div>
                             <div class="dato-invitacion meta-invitacion"></div>
                             <div class="dato-invitacion datos-invitacion"></div>
                             <div class="dato-invitacion lugar-invitacion"></div>
@@ -409,20 +422,22 @@ audioCarrera.play().catch(() => {});
                         document.body.appendChild(invitacion);
 
                         const elementos = [
-                            invitacion.querySelector(".titulo-invitacion"),
-                            invitacion.querySelector(".nombre-invitacion"),
-                            invitacion.querySelector(".meta-invitacion"),
-                            invitacion.querySelector(".datos-invitacion"),
-                            invitacion.querySelector(".lugar-invitacion")
-                        ];
+    invitacion.querySelector(".titulo-invitacion"),
+    invitacion.querySelector(".nombre-invitacion"),
+    invitacion.querySelector(".numero-invitacion"),
+    invitacion.querySelector(".meta-invitacion"),
+    invitacion.querySelector(".datos-invitacion"),
+    invitacion.querySelector(".lugar-invitacion")
+];
 
-                        const frases = [
-                            "ESTÁS INVITADO",
-                            "¡SANTI CUMPLE 3 AÑOS!",
-                            "NOS VEMOS EN LA META",
-                            "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
-                            "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
-                        ];
+const frases = [
+    "ESTÁS INVITADO",
+    "SANTI CUMPLE",
+    "3",
+    "NOS VEMOS EN LA META",
+    "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
+    "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
+];
 
                         // BOTÓN DE CONFIRMACIÓN
 
