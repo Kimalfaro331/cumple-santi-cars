@@ -234,59 +234,46 @@
 
         /* BANDERA FINAL */
 
-       .bandera-final {
+     .bandera-final {
     position: fixed;
-    top: 0;
+    top: -5%;
     left: -120%;
-    width: 120%;
-    height: 100%;
+    width: 125%;
+    height: 110%;
     z-index: 10000;
-    transition: left 1.8s ease-in-out;
     pointer-events: none;
-    font-size: 0;
+    transition: left 1.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+    overflow: hidden;
 }
 
 .bandera-final::before {
     content: "";
     position: absolute;
-    left: 18px;
-    top: 0;
-    width: calc(100% - 18px);
-    height: 100%;
+    inset: 0;
     background:
         repeating-conic-gradient(
             #fff 0% 25%,
-            #000 0% 50%
-        ) 0 0 / 80px 80px;
-    transform-origin: left center;
-    animation: ondearGrande 0.4s ease-in-out infinite alternate;
-    box-shadow: 0 0 25px #0008;
-}
-
-.bandera-final::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 18px;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        #555,
-        #eee,
-        #888,
-        #444
+            #080808 0% 50%
+        ) 0 0 / 90px 90px;
+    filter: drop-shadow(0 8px 15px #0008);
+    animation: ondearGrande 0.55s ease-in-out infinite alternate;
+    clip-path: polygon(
+        0 2%, 12% 0, 24% 3%, 36% 0,
+        48% 3%, 60% 0, 72% 3%, 84% 0,
+        100% 2%, 100% 98%, 84% 100%,
+        72% 97%, 60% 100%, 48% 97%,
+        36% 100%, 24% 97%, 12% 100%, 0 98%
     );
-    border-radius: 5px;
-    box-shadow: 3px 0 10px #0008;
 }
 
 @keyframes ondearGrande {
     from {
-        transform: skewY(-2deg) scaleX(0.98);
+        transform: perspective(700px) rotateY(-9deg) skewY(-1deg);
+        filter: brightness(0.85) drop-shadow(0 8px 15px #0008);
     }
     to {
-        transform: skewY(2deg) scaleX(1);
+        transform: perspective(700px) rotateY(9deg) skewY(1deg);
+        filter: brightness(1.15) drop-shadow(0 8px 15px #0008);
     }
 }
 
@@ -442,9 +429,9 @@
                         ];
 
                         const frases = [
-                            "¡ESTÁS INVITADO!",
+                            "ESTÁS INVITADO",
                             "¡SANTI CUMPLE 3 AÑOS!",
-                            "¡NOS VEMOS EN LA META!",
+                            "NOS VEMOS EN LA META",
                             "DOMINGO 20 DE DICIEMBRE\n11:30 A. M.",
                             "CASA DE HABITACIÓN\nSAN PEDRO, SANTA BÁRBARA"
                         ];
