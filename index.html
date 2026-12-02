@@ -234,47 +234,20 @@
 
         /* BANDERA FINAL */
 
-     .bandera-final {
+    .bandera-final {
     position: fixed;
-    top: -5%;
+    top: 0;
     left: -120%;
-    width: 125%;
-    height: 110%;
+    width: 120%;
+    height: 100%;
     z-index: 10000;
     pointer-events: none;
-    transition: left 1.8s cubic-bezier(0.2, 0.7, 0.3, 1);
-    overflow: hidden;
-}
-
-.bandera-final::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+    transition: left 1.3s ease-in-out;
     background:
         repeating-conic-gradient(
-            #fff 0% 25%,
-            #080808 0% 50%
-        ) 0 0 / 90px 90px;
-    filter: drop-shadow(0 8px 15px #0008);
-    animation: ondearGrande 0.55s ease-in-out infinite alternate;
-    clip-path: polygon(
-        0 2%, 12% 0, 24% 3%, 36% 0,
-        48% 3%, 60% 0, 72% 3%, 84% 0,
-        100% 2%, 100% 98%, 84% 100%,
-        72% 97%, 60% 100%, 48% 97%,
-        36% 100%, 24% 97%, 12% 100%, 0 98%
-    );
-}
-
-@keyframes ondearGrande {
-    from {
-        transform: perspective(700px) rotateY(-9deg) skewY(-1deg);
-        filter: brightness(0.85) drop-shadow(0 8px 15px #0008);
-    }
-    to {
-        transform: perspective(700px) rotateY(9deg) skewY(1deg);
-        filter: brightness(1.15) drop-shadow(0 8px 15px #0008);
-    }
+            white 0% 25%,
+            black 0% 50%
+        ) 0 0 / 70px 70px;
 }
 
         @media (max-width: 380px) {
