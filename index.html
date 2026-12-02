@@ -299,11 +299,31 @@ estilos.innerHTML = `
     animation-delay: 1.5s;
 }
 
-    .meta-invitacion {
-        font-size: 23px;
-        animation-delay: 2.5s;
-    }
+   .meta-invitacion {
+    font-size: 23px;
+    animation-delay: 2.5s;
+}
 
+.meta-invitacion::before,
+.meta-invitacion::after {
+    content: "🏁";
+    display: inline-block;
+    margin: 0 8px;
+    animation: bandera 0.6s ease-in-out infinite alternate;
+}
+
+.meta-invitacion::after {
+    animation-delay: 0.3s;
+}
+
+@keyframes bandera {
+    from {
+        transform: rotate(-15deg) scale(1);
+    }
+    to {
+        transform: rotate(15deg) scale(1.15);
+    }
+}
     .datos-invitacion {
         font-size: 22px;
         line-height: 1.7;
@@ -360,7 +380,52 @@ async function mostrarInvitacion() {
         await escribirTexto(elementos[i], frases[i]);
         await new Promise(resolve => setTimeout(resolve, 1300));
     }
+
+    botonConfirmar.style.display = "block";
+
+    setTimeout(() => {
+        botonConfirmar.style.opacity = "1";
+    }, 100);
 }
+     const botonConfirmar = document.createElement("button");
+
+botonConfirmar.textContent = "¡VOY A LA CARRERA! 🏁";
+botonConfirmar.style.display = "none";
+botonConfirmar.style.marginTop = "25px";
+botonConfirmar.style.padding = "15px 22px";
+botonConfirmar.style.fontSize = "18px";
+botonConfirmar.style.fontFamily = "'Racing Sans One', sans-serif";
+botonConfirmar.style.background = "#d71920";
+botonConfirmar.style.color = "white";
+botonConfirmar.style.border = "3px solid white";
+botonConfirmar.style.borderRadius = "12px";
+botonConfirmar.style.cursor = "pointer";
+
+invitacion.appendChild(botonConfirmar);
+const banderaFinal = document.createElement("div");
+
+banderaFinal.textContent = "🏁";
+banderaFinal.style.position = "fixed";
+banderaFinal.style.top = "0";
+banderaFinal.style.left = "-120%";
+banderaFinal.style.width = "120%";
+banderaFinal.style.height = "100%";
+banderaFinal.style.background = "repeating-conic-gradient(#fff 0% 25%, #000 0% 50%) 0 0 / 60px 60px";
+banderaFinal.style.zIndex = "10000";
+banderaFinal.style.display = "flex";
+banderaFinal.style.alignItems = "center";
+banderaFinal.style.justifyContent = "center";
+banderaFinal.style.fontSize = "100px";
+banderaFinal.style.transition = "left 1.2s ease-in-out";
+
+invitacion.appendChild(banderaFinal);
+     botonConfirmar.style.opacity = "0";
+botonConfirmar.style.transition = "opacity 1s ease";
+
+    setTimeout(() => {
+        botonConfirmar.style.opacity = "1";
+    }, 100);
+}, 1000);
 
 mostrarInvitacion();
 
