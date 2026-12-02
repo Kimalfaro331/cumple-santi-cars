@@ -257,70 +257,70 @@ video.onended = function() {
         invitacion.style.opacity = "0";
         invitacion.style.transition = "opacity 1.5s ease";
 
-        invitacion.innerHTML = `
-            <div class="entrada titulo">¡ESTÁS INVITADO!</div>
-            <div class="entrada nombre">¡SANTI CUMPLE 3 AÑOS!</div>
-            <div class="entrada meta">¡NOS VEMOS EN LA META! 🏁</div>
-            <div class="entrada datos">
-                DOMINGO 20 DE DICIEMBRE<br>
-                11:30 A. M.
-            </div>
-            <div class="entrada lugar">
-                CASA DE HABITACIÓN<br>
-                SAN PEDRO, SANTA BÁRBARA
-            </div>
-        `;
+       invitacion.innerHTML = `
+    <div class="dato-invitacion titulo-invitacion">¡ESTÁS INVITADO!</div>
+    <div class="dato-invitacion nombre-invitacion">¡SANTI CUMPLE 3 AÑOS!</div>
+    <div class="dato-invitacion meta-invitacion">¡NOS VEMOS EN LA META! 🏁</div>
+    <div class="dato-invitacion datos-invitacion">
+        DOMINGO 20 DE DICIEMBRE<br>
+        11:30 A. M.
+    </div>
+    <div class="dato-invitacion lugar-invitacion">
+        CASA DE HABITACIÓN<br>
+        SAN PEDRO, SANTA BÁRBARA
+    </div>
+`;
 
-        const estilos = document.createElement("style");
+const estilos = document.createElement("style");
 
-        estilos.innerHTML = `
-            .entrada {
-                opacity: 0;
-                animation: aparecer 1s ease forwards;
-                text-shadow: 2px 3px 5px black;
-                margin: 12px 0;
-                font-weight: bold;
-            }
+estilos.innerHTML = `
+    .dato-invitacion {
+        opacity: 0;
+        animation: aparecer 1s ease forwards;
+        text-shadow: 2px 3px 5px black;
+        margin: 12px 0;
+        font-weight: bold;
+    }
 
-            .titulo {
-                font-size: 28px;
-                animation-delay: 0.5s;
-            }
+    .titulo-invitacion {
+        font-size: 28px;
+        animation-delay: 0.5s;
+    }
 
-            .nombre {
-                font-size: 32px;
-                color: #ffd43b;
-                animation-delay: 1.5s;
-            }
+    .nombre-invitacion {
+        font-size: 32px;
+        color: #ffd43b;
+        animation-delay: 1.5s;
+    }
 
-            .meta {
-                font-size: 23px;
-                animation-delay: 2.5s;
-            }
+    .meta-invitacion {
+        font-size: 23px;
+        animation-delay: 2.5s;
+    }
 
-            .datos {
-                font-size: 22px;
-                line-height: 1.7;
-                animation-delay: 3.5s;
-            }
+    .datos-invitacion {
+        font-size: 22px;
+        line-height: 1.7;
+        animation-delay: 3.5s;
+    }
 
-            .lugar {
-                font-size: 18px;
-                line-height: 1.6;
-                animation-delay: 4.5s;
-            }
+    .lugar-invitacion {
+        font-size: 18px;
+        line-height: 1.6;
+        animation-delay: 4.5s;
+    }
 
-            @keyframes aparecer {
-                from {
-                    opacity: 0;
-                    transform: translateY(20px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-        `;
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+`;
 
         document.head.appendChild(estilos);
         document.body.appendChild(invitacion);
