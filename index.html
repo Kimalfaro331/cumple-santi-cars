@@ -225,7 +225,111 @@ fondo.play();
 video.play();
 
 video.onended = function() {
-    contenedor.remove();
+
+    // Desvanecer el video
+    contenedor.style.transition = "opacity 1.5s ease";
+    contenedor.style.opacity = "0";
+
+    setTimeout(() => {
+        contenedor.remove();
+
+        // Crear pantalla de invitación
+        const invitacion = document.createElement("div");
+
+        invitacion.style.position = "fixed";
+        invitacion.style.inset = "0";
+        invitacion.style.width = "100%";
+        invitacion.style.height = "100%";
+        invitacion.style.zIndex = "9999";
+        invitacion.style.backgroundImage =
+        "url('https://raw.githubusercontent.com/KimAlfaro331/cumple-santi-cars/main/fondo-radiador-springs.jpeg')";
+        invitacion.style.backgroundSize = "cover";
+        invitacion.style.backgroundPosition = "center";
+        invitacion.style.display = "flex";
+        invitacion.style.flexDirection = "column";
+        invitacion.style.alignItems = "center";
+        invitacion.style.justifyContent = "center";
+        invitacion.style.textAlign = "center";
+        invitacion.style.padding = "25px";
+        invitacion.style.boxSizing = "border-box";
+        invitacion.style.color = "white";
+        invitacion.style.fontFamily = "Arial, sans-serif";
+        invitacion.style.opacity = "0";
+        invitacion.style.transition = "opacity 1.5s ease";
+
+        invitacion.innerHTML = `
+            <div class="entrada titulo">¡ESTÁS INVITADO!</div>
+            <div class="entrada nombre">¡SANTI CUMPLE 3 AÑOS!</div>
+            <div class="entrada meta">¡NOS VEMOS EN LA META! 🏁</div>
+            <div class="entrada datos">
+                DOMINGO 20 DE DICIEMBRE<br>
+                11:30 A. M.
+            </div>
+            <div class="entrada lugar">
+                CASA DE HABITACIÓN<br>
+                SAN PEDRO, SANTA BÁRBARA
+            </div>
+        `;
+
+        const estilos = document.createElement("style");
+
+        estilos.innerHTML = `
+            .entrada {
+                opacity: 0;
+                animation: aparecer 1s ease forwards;
+                text-shadow: 2px 3px 5px black;
+                margin: 12px 0;
+                font-weight: bold;
+            }
+
+            .titulo {
+                font-size: 28px;
+                animation-delay: 0.5s;
+            }
+
+            .nombre {
+                font-size: 32px;
+                color: #ffd43b;
+                animation-delay: 1.5s;
+            }
+
+            .meta {
+                font-size: 23px;
+                animation-delay: 2.5s;
+            }
+
+            .datos {
+                font-size: 22px;
+                line-height: 1.7;
+                animation-delay: 3.5s;
+            }
+
+            .lugar {
+                font-size: 18px;
+                line-height: 1.6;
+                animation-delay: 4.5s;
+            }
+
+            @keyframes aparecer {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+
+        document.head.appendChild(estilos);
+        document.body.appendChild(invitacion);
+
+        setTimeout(() => {
+            invitacion.style.opacity = "1";
+        }, 100);
+
+    }, 1500);
 };
     }, 1700);
 }
